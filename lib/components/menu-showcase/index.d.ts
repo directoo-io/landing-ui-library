@@ -3,6 +3,9 @@ export interface MenuShowcaseItem {
     title: string;
     description: string;
     price?: string;
+    image?: string;
+    category?: string;
+    veg?: boolean;
 }
 export interface MenuShowcaseProps {
     heading: string;

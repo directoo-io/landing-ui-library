@@ -5,10 +5,11 @@ export interface MichelinEditorialHeroProps {
     eyebrow?: string;
     headline: string;
     subline?: string;
+    heroImage?: string;
     primaryCta?: string;
     primaryUrl?: string;
     secondaryCta?: string;
     secondaryUrl?: string;
 }
-export default function MichelinEditorialHero({ coordinates, hours, eyebrow, headline, subline, primaryCta, primaryUrl, secondaryCta, secondaryUrl, }: MichelinEditorialHeroProps): React.JSX.Element;
+export default function MichelinEditorialHero({ coordinates, hours, eyebrow, headline, subline, heroImage, primaryCta, primaryUrl, secondaryCta, secondaryUrl, }: MichelinEditorialHeroProps): React.JSX.Element;
 //# sourceMappingURL=index.d.ts.map
