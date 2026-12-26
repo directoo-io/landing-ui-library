@@ -1,5 +1,37 @@
 import React from 'react';
 import { appendBookingLinks, type BookingNavProps } from './bookingLinks';
+import {
+  LeTosoroHeader,
+  LeTosoroHero,
+  LeTosoroWhy,
+  LeTosoroMenu,
+  LeTosoroTestimonials,
+  LeTosoroFooter,
+} from './themes/leTosoro';
+import {
+  SeadockHeader,
+  SeadockHero,
+  SeadockWhy,
+  SeadockMenu,
+  SeadockTestimonials,
+  SeadockFooter,
+} from './themes/seadock';
+import {
+  MaryadaramannaHeader,
+  MaryadaramannaHero,
+  MaryadaramannaWhy,
+  MaryadaramannaMenu,
+  MaryadaramannaTestimonials,
+  MaryadaramannaFooter,
+} from './themes/maryadaramanna';
+import {
+  RefinedOneHeader,
+  RefinedOneHero,
+  RefinedOneWhy,
+  RefinedOneMenu,
+  RefinedOneTestimonials,
+  RefinedOneFooter,
+} from './themes/refinedOne';
 
 export interface ThemePresetSpec {
   id: string;
@@ -120,6 +152,11 @@ export function ThemedHeader({
   ctaUrl?: string;
   homeUrl?: string;
 } & BookingNavProps) {
+  const headerProps = { brandName: brandName === 'Restaurant Brand' ? undefined : brandName, tagline, ctaLabel: ctaLabel === 'Order Now' ? undefined : ctaLabel, ctaUrl, homeUrl, basePath, enableTableBooking, enableCateringBooking, enableFranchiseBooking };
+  if (themeKey === 'le-tosoro') return <LeTosoroHeader {...headerProps} />;
+  if (themeKey === 'seadock') return <SeadockHeader {...headerProps} />;
+  if (themeKey === 'maryadaramanna') return <MaryadaramannaHeader {...headerProps} />;
+  if (themeKey === 'refined-one') return <RefinedOneHeader {...headerProps} />;
   const t = THEME_PRESETS[themeKey] || THEME_PRESETS.antera;
   const bookingLinks = appendBookingLinks([], {
     basePath,
@@ -217,6 +254,18 @@ export function ThemedHero({
   ctaUrl?: string;
   heroImage?: string;
 }) {
+  const heroProps = {
+    eyebrow,
+    headline: headline === 'Crafted with Heritage & Passion' ? undefined : headline,
+    subline: subline === 'Authentic dishes prepared fresh every day.' ? undefined : subline,
+    ctaText: ctaText === 'Explore Menu' ? undefined : ctaText,
+    ctaUrl,
+    heroImage,
+  };
+  if (themeKey === 'le-tosoro') return <LeTosoroHero {...heroProps} />;
+  if (themeKey === 'seadock') return <SeadockHero {...heroProps} />;
+  if (themeKey === 'maryadaramanna') return <MaryadaramannaHero {...heroProps} />;
+  if (themeKey === 'refined-one') return <RefinedOneHero {...heroProps} />;
   const t = THEME_PRESETS[themeKey] || THEME_PRESETS.antera;
   return (
     <section
@@ -323,6 +372,15 @@ export function ThemedWhyUs({
   title?: string;
   cards?: Array<{ icon?: string; title: string; description?: string; desc?: string }>;
 }) {
+  const whyProps = {
+    label: label === 'Why Choose Us' ? undefined : label,
+    title: title === 'Our Culinary Promise' ? undefined : title,
+    cards: cards[0]?.title === 'Wood-Fired Craft' ? undefined : cards,
+  };
+  if (themeKey === 'le-tosoro') return <LeTosoroWhy {...whyProps} />;
+  if (themeKey === 'seadock') return <SeadockWhy {...whyProps} />;
+  if (themeKey === 'maryadaramanna') return <MaryadaramannaWhy {...whyProps} />;
+  if (themeKey === 'refined-one') return <RefinedOneWhy {...whyProps} />;
   const t = THEME_PRESETS[themeKey] || THEME_PRESETS.antera;
   return (
     <section
@@ -384,6 +442,15 @@ export function ThemedMenu({
   subtitle?: string;
   items?: Array<{ title?: string; name?: string; description?: string; desc?: string; price?: string }>;
 }) {
+  const menuProps = {
+    heading: heading === 'Signature Menu' ? undefined : heading,
+    subtitle,
+    items: items[0]?.title === 'House Signature Platter' ? undefined : items,
+  };
+  if (themeKey === 'le-tosoro') return <LeTosoroMenu {...menuProps} />;
+  if (themeKey === 'seadock') return <SeadockMenu {...menuProps} />;
+  if (themeKey === 'maryadaramanna') return <MaryadaramannaMenu {...menuProps} />;
+  if (themeKey === 'refined-one') return <RefinedOneMenu {...menuProps} />;
   const t = THEME_PRESETS[themeKey] || THEME_PRESETS.antera;
   return (
     <section
@@ -444,6 +511,14 @@ export function ThemedTestimonials({
   heading?: string;
   reviews?: Array<{ author?: string; quote?: string; text?: string; role?: string }>;
 }) {
+  const reviewProps = {
+    heading: heading === 'Guest Reviews' ? undefined : heading,
+    reviews: reviews[0]?.quote === 'Exceptional flavours and warm hospitality every single visit.' ? undefined : reviews,
+  };
+  if (themeKey === 'le-tosoro') return <LeTosoroTestimonials {...reviewProps} />;
+  if (themeKey === 'seadock') return <SeadockTestimonials {...reviewProps} />;
+  if (themeKey === 'maryadaramanna') return <MaryadaramannaTestimonials {...reviewProps} />;
+  if (themeKey === 'refined-one') return <RefinedOneTestimonials {...reviewProps} />;
   const t = THEME_PRESETS[themeKey] || THEME_PRESETS.antera;
   return (
     <section
@@ -504,6 +579,19 @@ export function ThemedFooter({
   copyright?: string;
   address?: string;
 } & BookingNavProps) {
+  const footerProps = {
+    brandName: brandName === 'Restaurant Brand' ? undefined : brandName,
+    copyright: copyright === '© 2026 All rights reserved.' ? undefined : copyright,
+    address,
+    basePath,
+    enableTableBooking,
+    enableCateringBooking,
+    enableFranchiseBooking,
+  };
+  if (themeKey === 'le-tosoro') return <LeTosoroFooter {...footerProps} />;
+  if (themeKey === 'seadock') return <SeadockFooter {...footerProps} />;
+  if (themeKey === 'maryadaramanna') return <MaryadaramannaFooter {...footerProps} />;
+  if (themeKey === 'refined-one') return <RefinedOneFooter {...footerProps} />;
   const t = THEME_PRESETS[themeKey] || THEME_PRESETS.antera;
   const bookingLinks = appendBookingLinks([], {
     basePath,
