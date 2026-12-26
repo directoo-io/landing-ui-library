@@ -1,4 +1,4 @@
-# @directoo/landing-ui-components
+﻿# @directoo/landing-ui-components
 
 Reusable React UI component library for landing page websites (`directoo-io/landing-ui-library`), built for direct installation in React (`>= 18`) applications with zero runtime CDN waterfall.
 
@@ -9,13 +9,13 @@ Reusable React UI component library for landing page websites (`directoo-io/land
 Install directly from GitHub:
 
 ```bash
-npm install git+https://github.com/directoo-io/landing-ui-library.git#feat/sync-components-and-style-props
+npm install git+https://github.com/directoo-io/landing-ui-library.git#main
 ```
 
 Or via pnpm:
 
 ```bash
-pnpm add "@directoo/landing-ui-components@git+https://github.com/directoo-io/landing-ui-library.git#feat/sync-components-and-style-props"
+pnpm add "@directoo/landing-ui-components@git+https://github.com/directoo-io/landing-ui-library.git#main"
 ```
 
 ---
@@ -64,12 +64,12 @@ export function LandingPage() {
 
 Every exported component supports `ComponentStyleProps`:
 
-- `styles?: React.CSSProperties` — inline styles applied to the component wrapper.
-- `style?: React.CSSProperties` — standard React style alias (merged with `styles`).
-- `className?: string` — CSS class applied to the component wrapper.
-- `rootStyles?: ThemeRootStyles` — scoped CSS custom property overrides (`bg`, `surface`, `primary`, `accent`, `text`, `muted`, `fontHeading`, `fontBody`, `radiusCard`, `radiusButton`, `containerMaxWidth`).
-- `cardStyles?: CardStyleOverrides` — card-level overrides (`bg`, `borderColor`, `radius`, `padding`, `shadow`).
-- `styleOverrides?: ComponentStyleOverrides` — full section/text/card/button overrides (`backgroundColor`, `headingColor`, `headingSize`, `bodyColor`, `cardBg`, `cardBorderColor`, `cardRadius`, `cardPadding`, `cardShadow`, `buttonBg`, `buttonText`, `buttonRadius`, etc.).
+- `styles?: React.CSSProperties` â€” inline styles applied to the component wrapper.
+- `style?: React.CSSProperties` â€” standard React style alias (merged with `styles`).
+- `className?: string` â€” CSS class applied to the component wrapper.
+- `rootStyles?: ThemeRootStyles` â€” scoped CSS custom property overrides (`bg`, `surface`, `primary`, `accent`, `text`, `muted`, `fontHeading`, `fontBody`, `radiusCard`, `radiusButton`, `containerMaxWidth`).
+- `cardStyles?: CardStyleOverrides` â€” card-level overrides (`bg`, `borderColor`, `radius`, `padding`, `shadow`).
+- `styleOverrides?: ComponentStyleOverrides` â€” full section/text/card/button overrides (`backgroundColor`, `headingColor`, `headingSize`, `bodyColor`, `cardBg`, `cardBorderColor`, `cardRadius`, `cardPadding`, `cardShadow`, `buttonBg`, `buttonText`, `buttonRadius`, etc.).
 
 ---
 
