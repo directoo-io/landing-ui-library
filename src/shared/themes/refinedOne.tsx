@@ -115,7 +115,7 @@ const RO_CSS = `
   .ro-bento { grid-template-columns: 1fr; }
 }
 .ro-bento-cell {
-  background: var(--card-bg, var(--brand-surface, var(--ro-surface)));
+  background: var(--card-bg, var(--ro-surface));
   padding: 26px 24px;
 }
 .ro-menu-grid {
@@ -328,7 +328,7 @@ export function RefinedOneMenu({
             <article
               key={idx}
               style={{
-                background: 'var(--card-bg, var(--brand-surface, var(--ro-surface)))',
+                background: 'var(--card-bg, var(--ro-surface))',
                 border: '1px solid var(--card-border, rgba(255, 255, 255, 0.1))',
                 borderRadius: 'var(--card-radius, 8px)',
                 padding: '1.35rem 1.5rem',
@@ -379,7 +379,7 @@ export function RefinedOneTestimonials({
               key={idx}
               style={{
                 margin: 0,
-                background: 'var(--card-bg, var(--brand-surface, var(--ro-surface)))',
+                background: 'var(--card-bg, var(--ro-surface))',
                 border: '1px solid var(--card-border, rgba(255, 255, 255, 0.08))',
                 borderLeft: '2px solid var(--ro-primary)',
                 borderRadius: 'var(--card-radius, 6px)',

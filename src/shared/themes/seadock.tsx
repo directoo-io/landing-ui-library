@@ -116,6 +116,13 @@ const SD_CSS = `
   .sd-burger { display: inline-flex; }
   .sd-mobile-drawer.is-open { display: flex; }
 }
+@media (max-width: 520px) {
+  .sd-header { padding: 12px 14px; }
+  .sd-header-inner { gap: 10px; }
+  .sd-brand { min-width: 0; gap: 8px; }
+  .sd-diamond { width: 28px; height: 28px; }
+  .sd-btn { padding: 8px 12px; font-size: 10.5px; letter-spacing: 0.06em; }
+}
 .sd-hero {
   background: var(--section-bg, radial-gradient(circle at 80% 20%, rgba(46, 163, 183, 0.18), transparent 48%), var(--sd-bg));
   padding: 64px 24px;
@@ -162,14 +169,14 @@ const SD_CSS = `
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  background: var(--card-bg, var(--brand-surface, var(--sd-surface)));
+  background: var(--card-bg, var(--sd-surface));
   border: 1px solid var(--card-border, rgba(46, 163, 183, 0.24));
   border-top: 3px solid var(--sd-accent);
   border-radius: var(--card-radius, 8px);
   padding: 22px;
 }
 .sd-menu-card {
-  background: var(--card-bg, var(--brand-surface, var(--sd-surface)));
+  background: var(--card-bg, var(--sd-surface));
   border: 1px solid var(--card-border, rgba(224, 178, 81, 0.2));
   border-top: 3px solid var(--sd-primary);
   border-radius: var(--card-radius, 8px);
@@ -441,7 +448,7 @@ export function SeadockTestimonials({
                 key={idx}
                 style={{
                   margin: 0,
-                  background: 'var(--card-bg, var(--brand-surface, var(--sd-surface)))',
+                  background: 'var(--card-bg, var(--sd-surface))',
                   border: '1px solid var(--card-border, rgba(46, 163, 183, 0.22))',
                   borderRadius: 'var(--card-radius, 8px)',
                   padding: '1.5rem',

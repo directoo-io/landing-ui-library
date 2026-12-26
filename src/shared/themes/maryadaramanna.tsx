@@ -113,6 +113,13 @@ const MR_CSS = `
   .mr-burger { display: inline-flex; }
   .mr-mobile-nav.is-open { display: flex; }
 }
+@media (max-width: 520px) {
+  .mr-header { padding: 12px 14px; }
+  .mr-header-inner { gap: 10px; }
+  .mr-crest { width: 32px; height: 32px; font-size: 16px; }
+  .mr-btn { padding: 8px 12px; font-size: 11px; letter-spacing: 0.05em; }
+  .mr-scope h1 { overflow-wrap: anywhere; }
+}
 .mr-hero-grid {
   max-width: var(--section-container-max-width, 1200px);
   margin: 0 auto;
