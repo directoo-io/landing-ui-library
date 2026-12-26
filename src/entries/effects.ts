@@ -1,0 +1,23 @@
+import { withStyleProps } from '../shared/withStyleProps';
+import RawAcet3dGallery from '../components/acet-3d-gallery/index';
+import RawAcetAuroraHero from '../components/acet-aurora-hero/index';
+import RawAcetBentoGrid from '../components/acet-bento-grid/index';
+import RawAcetGlowCards from '../components/acet-glow-cards/index';
+import RawAcetLampHero from '../components/acet-lamp-hero/index';
+import RawAcetMovingCards from '../components/acet-moving-cards/index';
+import RawAcetSpotlightHero from '../components/acet-spotlight-hero/index';
+import RawMagicBorderBeam from '../components/magic-border-beam/index';
+import RawMagicNumberTicker from '../components/magic-number-ticker/index';
+import RawMagicShimmerCta from '../components/magic-shimmer-cta/index';
+
+export const Acet3dGallery = withStyleProps(RawAcet3dGallery, 'Acet3dGallery');
+export const AcetAuroraHero = withStyleProps(RawAcetAuroraHero, 'AcetAuroraHero');
+export const AcetBentoGrid = withStyleProps(RawAcetBentoGrid, 'AcetBentoGrid');
+export const AcetGlowCards = withStyleProps(RawAcetGlowCards, 'AcetGlowCards');
+export const AcetLampHero = withStyleProps(RawAcetLampHero, 'AcetLampHero');
+export const AcetMovingCards = withStyleProps(RawAcetMovingCards, 'AcetMovingCards');
+export const AcetSpotlightHero = withStyleProps(RawAcetSpotlightHero, 'AcetSpotlightHero');
+export const MagicBorderBeam = withStyleProps(RawMagicBorderBeam, 'MagicBorderBeam');
+export const MagicNumberTicker = withStyleProps(RawMagicNumberTicker, 'MagicNumberTicker');
+export const MagicShimmerCta = withStyleProps(RawMagicShimmerCta, 'MagicShimmerCta');
+export { ACETERNITY_CSS, AceternityStyleOnce } from '../shared/aceternityStyles';

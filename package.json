@@ -1,6 +1,6 @@
 {
   "name": "@directoo/landing-ui-components",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": false,
   "type": "module",
   "description": "Reusable React UI component library for landing page websites, with a separate CDN ESM build for dynamic-themes-app.",
@@ -75,7 +75,8 @@
   "scripts": {
     "build": "node scripts/build-library.mjs",
     "build:lib": "node scripts/build-npm-lib.mjs",
-    "build:all": "npm run build:lib && npm run build"
+    "build:all": "npm run build:lib && npm run build",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
@@ -87,6 +88,7 @@
     "esbuild": "^0.25.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.2",
+    "vitest": "^3.1.1"
   }
 }
