@@ -5,6 +5,7 @@ export interface TastingCourse {
     origin: string;
     pairing?: string;
     dietary?: string;
+    image?: string;
 }
 export interface TastingMenuCoursesProps {
     eyebrow?: string;
