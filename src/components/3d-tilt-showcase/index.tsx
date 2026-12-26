@@ -88,14 +88,14 @@ function TiltCard({ item }: { item: TiltCardItem }) {
                 fontWeight: 700,
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
-                color: 'var(--brand-primary, #e5a93c)',
+                color: 'var(--brand-accent, #e5a93c)',
               }}
             >
               {item.tag}
             </span>
           )}
           {item.price && (
-            <span style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--brand-primary, #e5a93c)' }}>
+            <span style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--brand-accent, #e5a93c)' }}>
               {item.price}
             </span>
           )}

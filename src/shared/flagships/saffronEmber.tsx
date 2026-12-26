@@ -70,7 +70,7 @@ const SE_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 24px;
+  padding: 11px 22px;
   border-radius: var(--btn-radius, 999px);
   background: var(--btn-bg, var(--se-amber));
   color: var(--btn-text, #14100b);
@@ -79,7 +79,43 @@ const SE_CSS = `
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 0.2s ease, filter 0.2s ease;
+}
+.se-burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(229, 169, 60, 0.35);
+  background: transparent;
+  color: var(--se-ivory);
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.se-mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0 4px;
+  border-top: 1px solid rgba(229, 169, 60, 0.16);
+  margin-top: 12px;
+}
+.se-mobile-nav a {
+  color: var(--se-ivory);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 0;
+}
+@media (max-width: 820px) {
+  .se-burger { display: inline-flex; }
+  .se-mobile-nav.is-open { display: flex; }
 }
 .se-btn-gold:hover {
   transform: translateY(-1px);
@@ -269,6 +305,7 @@ function StyleTag() {
 }
 
 export function SaffronEmberHeader(props: any) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const brandName = props.brandName || 'Saffron & Ember';
   const baseLinks = Array.isArray(props.navLinks)
     ? props.navLinks
@@ -302,10 +339,28 @@ export function SaffronEmberHeader(props: any) {
             <a key={i} href={l.href || '#'}>{l.label}</a>
           ))}
         </div>
-        <a href={props.ctaUrl || '#menu'} className="se-btn-gold">
-          {props.ctaText || 'Order Direct'} →
-        </a>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          <a href={props.ctaUrl || '#menu'} className="se-btn-gold">
+            {props.ctaText || 'Order Direct'} →
+          </a>
+          <button
+            type="button"
+            className="se-burger"
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            {menuOpen ? '✕' : '☰'}
+          </button>
+        </div>
       </div>
+      <nav className={`se-mobile-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Mobile navigation">
+        {navLinks.map((l: any, i: number) => (
+          <a key={i} href={l.href || '#'} onClick={() => setMenuOpen(false)}>
+            {l.label}
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }
@@ -581,7 +636,7 @@ export function SaffronEmberFooter(props: any) {
         </div>
       </div>
       <div style={{ maxWidth: '1220px', margin: '20px auto 0', fontSize: '12px', color: 'rgba(248,244,236,0.48)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-        <span>{props.copyright || `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`}</span>
+        <span>{String(props.copyright || `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`).replace(/Â©/g, '©')}</span>
         <span>Powered by Directoo</span>
       </div>
     </footer>

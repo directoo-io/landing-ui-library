@@ -19,7 +19,7 @@ export default function TestimonialStrip({ heading, reviews = [] }: TestimonialS
           fontFamily: 'var(--font-heading, Georgia, serif)',
           fontSize: '2rem',
           margin: '0 0 1.5rem 0',
-          color: 'var(--brand-text, #1c1917)',
+          color: 'var(--section-heading-color, var(--brand-text, #1c1917))',
         }}
       >
         {heading}

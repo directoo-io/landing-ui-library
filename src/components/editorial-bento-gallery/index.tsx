@@ -100,7 +100,7 @@ export default function EditorialBentoGallery({
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'linear-gradient(to top, rgba(11,10,9,0.82) 0%, rgba(11,10,9,0.1) 55%, transparent 100%)',
+                background: 'linear-gradient(to top, rgba(11,10,9,0.92) 0%, rgba(11,10,9,0.4) 55%, transparent 100%)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'flex-end',

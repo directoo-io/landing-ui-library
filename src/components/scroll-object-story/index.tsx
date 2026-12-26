@@ -89,7 +89,7 @@ function AnimatedStoryObject({ obj, index }: { obj: ScrollStoryObject; index: nu
             fontFamily: "var(--section-font-family, var(--font-heading, Georgia, serif))",
             fontSize: '1.3rem',
             margin: '0 0 0.35rem 0',
-            color: 'var(--section-heading-color, var(--brand-text, #faf6ee))',
+            color: 'var(--brand-text, #1c1917)',
           }}
         >
           {obj.title}
