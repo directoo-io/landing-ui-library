@@ -168,7 +168,7 @@ export function ThemedHeader({
                   key={l.href}
                   href={l.href}
                   style={{
-                    color: `var(--brand-text, ${t.text})`,
+                    color: t.text,
                     fontSize: '0.82rem',
                     fontWeight: 600,
                     textDecoration: 'none',
@@ -312,7 +312,11 @@ export function ThemedWhyUs({
   themeKey,
   label = 'Why Choose Us',
   title = 'Our Culinary Promise',
-  cards = [],
+  cards = [
+    { icon: '🔥', title: 'Wood-Fired Craft', description: 'Prepared fresh over live embers with heritage spices.' },
+    { icon: '🌿', title: 'Locally Sourced', description: 'Seasonal ingredients harvested daily from partner farms.' },
+    { icon: '✨', title: 'Zero Commission', description: 'Order direct from our kitchen with priority doorstep delivery.' },
+  ],
 }: {
   themeKey: string;
   label?: string;
@@ -369,7 +373,11 @@ export function ThemedMenu({
   themeKey,
   heading = 'Signature Menu',
   subtitle,
-  items = [],
+  items = [
+    { title: 'House Signature Platter', description: 'Chef-curated tasting selection with house chutneys.', price: '₹495' },
+    { title: 'Herb-Crusted Coastal Roast', description: 'Slow-cooked with coastal spices and clarified butter.', price: '₹545' },
+    { title: 'Artisanal Dessert Tasting', description: 'Warm saffron pastry with toasted pistachios.', price: '₹325' },
+  ],
 }: {
   themeKey: string;
   heading?: string;
@@ -426,7 +434,11 @@ export function ThemedMenu({
 export function ThemedTestimonials({
   themeKey,
   heading = 'Guest Reviews',
-  reviews = [],
+  reviews = [
+    { author: 'Aarav M.', role: 'Verified Guest', quote: 'Exceptional flavours and warm hospitality every single visit.' },
+    { author: 'Priya S.', role: 'Food Critic', quote: 'Every dish balances tradition with modern precision.' },
+    { author: 'Rohan K.', role: 'Regular Diner', quote: 'Seamless direct ordering and always arrives piping hot.' },
+  ],
 }: {
   themeKey: string;
   heading?: string;
