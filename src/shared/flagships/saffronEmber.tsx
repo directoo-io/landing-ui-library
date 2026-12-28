@@ -446,11 +446,10 @@ export function SaffronEmberHero(props: any) {
             transition: 'transform 0.2s ease-out',
           }}
         >
-          {props.heroImage ? (
-            <img src={props.heroImage} alt={props.eyebrow || 'Saffron & Ember'} />
-          ) : (
-            <div style={{ aspectRatio: '4/5', background: 'radial-gradient(circle at 50% 40%, #3a2714, #0b0a09)' }} />
-          )}
+          <img
+            src={props.heroImage || 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85'}
+            alt={props.eyebrow || 'Saffron & Ember'}
+          />
         </div>
       </div>
     </section>

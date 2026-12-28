@@ -30,3 +30,28 @@
   flex-wrap: wrap;
   gap: 1.5rem;
 }
+
+/* Granular per-element design variable hooks */
+[style*="--eyebrow-color"] :is(.eyebrow, .ak-badge, .se-eyebrow, .kp-eyebrow, .kp-label, .ak-label) {
+  color: var(--eyebrow-color);
+}
+[style*="--eyebrow-size"] :is(.eyebrow, .ak-badge, .se-eyebrow, .kp-eyebrow, .kp-label, .ak-label) {
+  font-size: var(--eyebrow-size);
+}
+[style*="--card-title-color"] :is(article h3, blockquote h3, .why-card h3, .menu-card h3, .se-card h3, .ak-card h3) {
+  color: var(--card-title-color);
+}
+[style*="--card-title-size"] :is(article h3, blockquote h3, .why-card h3, .menu-card h3, .se-card h3, .ak-card h3) {
+  font-size: var(--card-title-size);
+}
+[style*="--card-desc-color"] :is(article p, blockquote p, .why-card p, .menu-card p, .se-card p, .ak-card p) {
+  color: var(--card-desc-color);
+}
+[style*="--card-desc-size"] :is(article p, blockquote p, .why-card p, .menu-card p, .se-card p, .ak-card p) {
+  font-size: var(--card-desc-size);
+}
+[style*="--img-width"] img { width: var(--img-width); }
+[style*="--img-height"] img { height: var(--img-height); }
+[style*="--img-aspect"] img { aspect-ratio: var(--img-aspect); }
+[style*="--img-fit"] img { object-fit: var(--img-fit); }
+[style*="--img-radius"] img { border-radius: var(--img-radius); }
