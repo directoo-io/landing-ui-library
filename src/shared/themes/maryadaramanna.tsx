@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
 import { appendBookingLinks, type BookingNavProps } from '../bookingLinks';
+import { PLATFORM_LAYOUT_CSS, StyleOnce } from '../aceternityStyles';
 
 const MR_CSS = `
 .mr-scope {
@@ -156,7 +159,12 @@ const MR_CSS = `
 `;
 
 function StyleTag() {
-  return <style>{MR_CSS}</style>;
+  return (
+    <>
+      <StyleOnce id="landing-ui-platform-layout" css={PLATFORM_LAYOUT_CSS} />
+      <StyleOnce id="landing-ui-maryadaramanna-styles" css={MR_CSS} />
+    </>
+  );
 }
 
 export function MaryadaramannaHeader({

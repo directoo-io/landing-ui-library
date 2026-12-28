@@ -1,14 +1,24 @@
+'use client';
+
 import React, { useState } from 'react';
 import { appendBookingLinks } from '../bookingLinks';
+import { StyleOnce } from '../aceternityStyles';
+
+function clampStars(stars: unknown): number {
+  const num = Number(stars ?? 5);
+  if (!Number.isFinite(num)) return 5;
+  return Math.max(0, Math.min(5, Math.round(num)));
+}
 
 const AK_CSS = `
 .ak-scope {
-  --ak-cream: #fdfaf3;
-  --ak-cream-2: #f5efe0;
-  --ak-espresso: #1c1208;
-  --ak-gold: #b47b2b;
-  --ak-gold-light: #d6a456;
-  --ak-muted: #6c5b49;
+  --ak-cream: var(--brand-bg, #fdfaf3);
+  --ak-cream-2: color-mix(in srgb, var(--brand-bg, #fdfaf3) 92%, var(--brand-accent, #b47b2b) 8%);
+  --ak-espresso: var(--brand-text, #1c1208);
+  --ak-primary: var(--brand-primary, #1c1208);
+  --ak-gold: var(--brand-accent, #b47b2b);
+  --ak-gold-light: color-mix(in srgb, var(--brand-accent, #b47b2b) 80%, #ffffff 20%);
+  --ak-muted: var(--brand-muted, #6c5b49);
   font-family: var(--font-body, 'DM Sans', system-ui, sans-serif);
   color: var(--body-color, var(--ak-espresso));
 }
@@ -22,7 +32,7 @@ const AK_CSS = `
   padding: 14px 24px;
 }
 .ak-nav-inner {
-  max-width: 1200px;
+  max-width: var(--section-container-max-width, 1200px);
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -68,18 +78,19 @@ const AK_CSS = `
   align-items: center;
   gap: 8px;
   padding: 11px 24px;
-  border-radius: var(--btn-radius, 999px);
-  background: var(--btn-bg, var(--ak-espresso));
+  border-radius: var(--btn-radius, var(--radius-button, 999px));
+  background: var(--btn-bg, var(--ak-primary));
   color: var(--btn-text, #fdfaf3);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid rgba(180, 123, 43, 0.35);
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, filter 0.2s ease;
 }
 .ak-btn:hover {
   transform: translateY(-1px);
-  background: var(--btn-bg, var(--ak-gold));
+  background: var(--btn-hover-bg, var(--ak-gold));
+  filter: brightness(1.06);
 }
 .ak-hero {
   position: relative;
@@ -235,7 +246,7 @@ const AK_CSS = `
 `;
 
 function StyleTag() {
-  return <style>{AK_CSS}</style>;
+  return <StyleOnce id="landing-ui-antera-styles" css={AK_CSS} />;
 }
 
 export function AnteraHeader(props: any) {
@@ -359,7 +370,16 @@ export function AnteraMenu(props: any) {
         { name: 'Avakaya Paneer Tikka', price: '₹325', category: 'Starters', veg: true, description: 'Char-grilled cottage cheese glazed with house mango pickle spice.' },
         { name: 'Natu Kodi Fry', price: '₹410', category: 'Starters', veg: false, description: 'Slow-roasted country chicken with curry leaves and cracked pepper.' },
       ];
-  const categories: string[] = ['All', ...Array.from(new Set<string>(items.map((i: any) => i.category).filter(Boolean)))];
+  const categories: string[] = [
+    'All',
+    ...Array.from(
+      new Set<string>(
+        items
+          .map((i: any) => i.category)
+          .filter((c: unknown): c is string => typeof c === 'string' && c.trim().length > 0),
+      ),
+    ),
+  ];
   const [activeCat, setActiveCat] = useState('All');
   const visible = activeCat === 'All' ? items : items.filter((i: any) => i.category === activeCat);
 
@@ -378,16 +398,17 @@ export function AnteraMenu(props: any) {
                 <button
                   key={cat}
                   type="button"
+                  aria-pressed={activeCat === cat}
                   onClick={() => setActiveCat(cat)}
                   style={{
                     padding: '7px 14px',
-                    borderRadius: '999px',
+                    borderRadius: 'var(--radius-button, 999px)',
                     fontSize: '12.5px',
                     fontWeight: 600,
                     cursor: 'pointer',
                     border: '1px solid rgba(180, 123, 43, 0.35)',
-                    background: activeCat === cat ? '#1c1208' : 'transparent',
-                    color: activeCat === cat ? '#fdfaf3' : '#1c1208',
+                    background: activeCat === cat ? 'var(--ak-primary)' : 'transparent',
+                    color: activeCat === cat ? 'var(--ak-cream)' : 'var(--ak-espresso)',
                   }}
                 >
                   {cat}
@@ -443,8 +464,8 @@ export function AnteraTestimonials(props: any) {
         <div className="ak-grid-3">
           {list.map((t: any, idx: number) => (
             <div key={idx} className="ak-card">
-              <div style={{ fontSize: '14px', color: '#b47b2b', marginBottom: '10px' }}>
-                {'★'.repeat(t.stars || 5)}
+              <div style={{ fontSize: '14px', color: 'var(--ak-gold)', marginBottom: '10px' }}>
+                {'★'.repeat(clampStars(t.stars))}
               </div>
               <p style={{ fontSize: '14.5px', lineHeight: 1.65, color: 'var(--body-color, #1c1208)', margin: '0 0 16px' }}>
                 “{t.text || t.quote}”
@@ -498,7 +519,7 @@ export function AnteraFooter(props: any) {
         </div>
       </div>
       <div style={{ maxWidth: '1200px', margin: '20px auto 0', fontSize: '12px', color: 'rgba(245, 239, 224, 0.5)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-        <span>{props.copyright || `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`}</span>
+        <span suppressHydrationWarning>{props.copyright || `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`}</span>
         <span>Powered by Directoo</span>
       </div>
     </footer>

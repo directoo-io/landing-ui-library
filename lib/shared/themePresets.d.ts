@@ -1,5 +1,5 @@
 import React from 'react';
-import { type BookingNavProps } from './bookingLinks';
+import { type BookingNavProps } from './bookingLinks.js';
 export interface ThemePresetSpec {
     id: string;
     label: string;
@@ -69,4 +69,3 @@ export declare function ThemedFooter({ themeKey, brandName, copyright, address, 
     copyright?: string;
     address?: string;
 } & BookingNavProps): React.JSX.Element;
-//# sourceMappingURL=themePresets.d.ts.map

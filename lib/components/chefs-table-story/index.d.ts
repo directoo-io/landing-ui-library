@@ -10,4 +10,3 @@ export interface ChefsTableStoryProps {
     ctaUrl?: string;
 }
 export default function ChefsTableStory({ eyebrow, heading, quote, chefName, story, imageUrl, ctaLabel, ctaUrl, }: ChefsTableStoryProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

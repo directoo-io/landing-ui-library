@@ -8,4 +8,3 @@ export interface HeroCoastalProps {
     imageUrl?: string;
 }
 export default function HeroCoastal({ eyebrow, headline, subheadline, ctaLabel, ctaUrl, imageUrl, }: HeroCoastalProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

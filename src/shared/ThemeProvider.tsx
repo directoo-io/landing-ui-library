@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { THEME_PRESETS } from './themePresets';
 

@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
+import { PLATFORM_LAYOUT_CSS, StyleOnce } from '../../shared/aceternityStyles';
 
 export interface MenuShowcaseItem {
   title: string;
@@ -37,6 +40,7 @@ export default function MenuShowcase({
 
   return (
     <div id="menu">
+      <StyleOnce id="landing-ui-platform-layout" css={PLATFORM_LAYOUT_CSS} />
       <div
         style={{
           display: 'flex',

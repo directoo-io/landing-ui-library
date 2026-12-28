@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
+import { PLATFORM_LAYOUT_CSS, StyleOnce } from '../../shared/aceternityStyles';
 
 export interface TastingCourse {
   chapter: string;
@@ -21,7 +24,7 @@ export default function TastingMenuCourses({
   eyebrow = 'Seasonal Chapters',
   heading,
   basePrice = '₹3,800 per guest',
-  pairingPrice = '₹6,200 with Sommelier Pairing',
+  pairingPrice = '₹6,200 per guest',
   courses = [],
 }: TastingMenuCoursesProps) {
   const [withPairing, setWithPairing] = useState(false);
@@ -32,6 +35,7 @@ export default function TastingMenuCourses({
 
   return (
     <div id="tasting-menu" style={{ padding: '1rem 0' }}>
+      <StyleOnce id="landing-ui-platform-layout" css={PLATFORM_LAYOUT_CSS} />
       <div
         style={{
           display: 'flex',

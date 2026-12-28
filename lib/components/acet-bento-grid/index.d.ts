@@ -12,4 +12,3 @@ export default function BentoGridSection({ label, title, subtitle, items, }: {
         badge?: string;
     }>;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
 import { appendBookingLinks, type BookingNavProps } from '../bookingLinks';
+import { PLATFORM_LAYOUT_CSS, StyleOnce } from '../aceternityStyles';
 
 const RO_CSS = `
 .ro-scope {
@@ -129,7 +132,12 @@ const RO_CSS = `
 `;
 
 function StyleTag() {
-  return <style>{RO_CSS}</style>;
+  return (
+    <>
+      <StyleOnce id="landing-ui-platform-layout" css={PLATFORM_LAYOUT_CSS} />
+      <StyleOnce id="landing-ui-refined-one-styles" css={RO_CSS} />
+    </>
+  );
 }
 
 export function RefinedOneHeader({

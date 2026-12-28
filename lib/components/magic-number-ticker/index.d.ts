@@ -5,4 +5,3 @@ export default function NumberTickerSection({ stats, }: {
         label: string;
     }>;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

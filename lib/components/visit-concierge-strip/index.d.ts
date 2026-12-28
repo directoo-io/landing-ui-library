@@ -11,4 +11,3 @@ export interface VisitConciergeStripProps {
     reserveUrl?: string;
 }
 export default function VisitConciergeStrip({ eyebrow, heading, address, hours, phone, email, notes, directionsUrl, reserveUrl, }: VisitConciergeStripProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

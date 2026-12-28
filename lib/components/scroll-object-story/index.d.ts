@@ -12,4 +12,3 @@ export interface ScrollObjectStoryProps {
     objects?: ScrollStoryObject[];
 }
 export default function ScrollObjectStory({ eyebrow, heading, intro, objects, }: ScrollObjectStoryProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

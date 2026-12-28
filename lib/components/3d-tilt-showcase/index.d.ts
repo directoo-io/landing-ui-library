@@ -13,4 +13,3 @@ export interface ThreeDTiltShowcaseProps {
     items?: TiltCardItem[];
 }
 export default function ThreeDTiltShowcase({ eyebrow, heading, subtitle, items, }: ThreeDTiltShowcaseProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

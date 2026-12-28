@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
 import { appendBookingLinks, type BookingNavProps } from '../bookingLinks';
+import { StyleOnce } from '../aceternityStyles';
 
 const LT_CSS = `
 .lt-scope {
@@ -216,7 +219,7 @@ const LT_CSS = `
 `;
 
 function StyleTag() {
-  return <style>{LT_CSS}</style>;
+  return <StyleOnce id="landing-ui-le-tosoro-styles" css={LT_CSS} />;
 }
 
 export function LeTosoroHeader({

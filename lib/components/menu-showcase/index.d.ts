@@ -14,4 +14,3 @@ export interface MenuShowcaseProps {
     gridMode?: 'grid' | 'flex';
 }
 export default function MenuShowcase({ heading, subtitle, items, gridMode, }: MenuShowcaseProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

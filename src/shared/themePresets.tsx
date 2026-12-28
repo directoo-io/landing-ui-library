@@ -1,5 +1,6 @@
 import React from 'react';
 import { appendBookingLinks, type BookingNavProps } from './bookingLinks';
+import { PLATFORM_LAYOUT_CSS, StyleOnce } from './aceternityStyles';
 import {
   LeTosoroHeader,
   LeTosoroHero,
@@ -391,6 +392,7 @@ export function ThemedWhyUs({
         fontFamily: `var(--section-font-family, ${t.fontBody})`,
       }}
     >
+      <StyleOnce id="landing-ui-platform-layout" css={PLATFORM_LAYOUT_CSS} />
       <div style={{ maxWidth: 'var(--section-container-max-width, 1200px)', margin: '0 auto' }}>
         <div style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: t.accent, marginBottom: '0.5rem' }}>
           {label}

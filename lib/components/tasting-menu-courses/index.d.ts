@@ -15,4 +15,3 @@ export interface TastingMenuCoursesProps {
     courses?: TastingCourse[];
 }
 export default function TastingMenuCourses({ eyebrow, heading, basePrice, pairingPrice, courses, }: TastingMenuCoursesProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

@@ -6,4 +6,3 @@ export default function LampEffectHero({ eyebrow, headline, subline, ctaText, ct
     ctaText?: string;
     ctaUrl?: string;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

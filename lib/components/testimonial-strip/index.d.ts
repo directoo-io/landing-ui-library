@@ -9,4 +9,3 @@ export interface TestimonialStripProps {
     reviews?: TestimonialItem[];
 }
 export default function TestimonialStrip({ heading, reviews }: TestimonialStripProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

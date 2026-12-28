@@ -1,16 +1,19 @@
+'use client';
+
 import React, { useState } from 'react';
 import { appendBookingLinks } from '../bookingLinks';
+import { StyleOnce } from '../aceternityStyles';
 
 const KP_CSS = `
 .kp-scope {
-  --kp-maroon: #4a0e14;
-  --kp-maroon-deep: #2b070b;
-  --kp-ivory: #fbf7ee;
-  --kp-ivory-2: #f3ecdc;
-  --kp-gold: #c89d54;
+  --kp-maroon: var(--brand-primary, #4a0e14);
+  --kp-maroon-deep: color-mix(in srgb, var(--brand-primary, #4a0e14) 58%, #000000 42%);
+  --kp-ivory: var(--brand-bg, #fbf7ee);
+  --kp-ivory-2: color-mix(in srgb, var(--brand-bg, #fbf7ee) 92%, var(--brand-accent, #c89d54) 8%);
+  --kp-gold: var(--brand-accent, #c89d54);
   --kp-gold-soft: rgba(200, 157, 84, 0.28);
-  --kp-ink: #1f1410;
-  --kp-muted: #6b564a;
+  --kp-ink: var(--brand-text, #1f1410);
+  --kp-muted: var(--brand-muted, #6b564a);
   font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif);
   color: var(--body-color, var(--kp-ink));
 }
@@ -385,7 +388,7 @@ const KP_CSS = `
 `;
 
 function StyleTag() {
-  return <style>{KP_CSS}</style>;
+  return <StyleOnce id="landing-ui-kalingapatnam-styles" css={KP_CSS} />;
 }
 
 export function KalingapatnamHeader(props: any) {
@@ -461,13 +464,12 @@ export function KalingapatnamHero(props: any) {
       <div className="kp-hero-inner">
         <p className="kp-eyebrow">{props.eyebrow || 'New Kalingapatnam · Heritage Kitchen'}</p>
         <h1 className="kp-hero-h">
-          {parts[0]}
-          {parts[1] && (
-            <>
-              <br />
-              <em>{parts[1]}</em>
-            </>
-          )}
+          {parts.map((line, i) => (
+            <React.Fragment key={i}>
+              {i === 1 ? <em>{line}</em> : line}
+              {i < parts.length - 1 && <br />}
+            </React.Fragment>
+          ))}
         </h1>
         <p className="kp-hero-sub">
           {props.subline || 'Freshly prepared dum biryani, coastal spices, and warm family dining.'}
@@ -539,32 +541,34 @@ export function KalingapatnamMenu(props: any) {
           <div style={{ display: 'flex', gap: '8px' }}>
             <button
               type="button"
+              aria-pressed={filter === 'all'}
               onClick={() => setFilter('all')}
               style={{
                 padding: '7px 14px',
-                borderRadius: '999px',
+                borderRadius: 'var(--radius-button, 999px)',
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
-                border: '1px solid #4a0e14',
-                background: filter === 'all' ? '#4a0e14' : 'transparent',
-                color: filter === 'all' ? '#fbf7ee' : '#4a0e14',
+                border: '1px solid var(--kp-maroon)',
+                background: filter === 'all' ? 'var(--kp-maroon)' : 'transparent',
+                color: filter === 'all' ? 'var(--kp-ivory)' : 'var(--kp-maroon)',
               }}
             >
               All Plates
             </button>
             <button
               type="button"
+              aria-pressed={filter === 'veg'}
               onClick={() => setFilter('veg')}
               style={{
                 padding: '7px 14px',
-                borderRadius: '999px',
+                borderRadius: 'var(--radius-button, 999px)',
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
-                border: '1px solid #4a0e14',
-                background: filter === 'veg' ? '#4a0e14' : 'transparent',
-                color: filter === 'veg' ? '#fbf7ee' : '#4a0e14',
+                border: '1px solid var(--kp-maroon)',
+                background: filter === 'veg' ? 'var(--kp-maroon)' : 'transparent',
+                color: filter === 'veg' ? 'var(--kp-ivory)' : 'var(--kp-maroon)',
               }}
             >
               Veg Only
@@ -624,7 +628,14 @@ export function KalingapatnamTestimonials(props: any) {
           </figure>
         )}
         {rest.length > 0 && (
-          <div className="kp-grid-3">
+          <div
+            className="kp-grid-3"
+            style={
+              rest.length < 3
+                ? { gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }
+                : undefined
+            }
+          >
             {rest.map((item: any, idx: number) => (
               <figure key={idx} className="kp-card" style={{ margin: 0 }}>
                 <p style={{ fontSize: '14.5px', lineHeight: 1.6, margin: '0 0 12px', color: 'var(--body-color, #1f1410)' }}>
@@ -679,7 +690,7 @@ export function KalingapatnamFooter(props: any) {
         </div>
       </div>
       <div style={{ maxWidth: '1180px', margin: '20px auto 0', fontSize: '12px', color: 'rgba(243, 236, 220, 0.55)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-        <span>{props.copyright || `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`}</span>
+        <span suppressHydrationWarning>{props.copyright || `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`}</span>
         <span>Powered by Directoo</span>
       </div>
     </footer>

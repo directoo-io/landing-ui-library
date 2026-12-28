@@ -33,4 +33,3 @@ export interface ThemeProviderProps {
  * to all nested @directoo/landing-ui-components sections.
  */
 export declare function ThemeProvider({ theme, rootStyles, tokens, as: Tag, className, style, children, }: ThemeProviderProps): React.ReactElement;
-//# sourceMappingURL=ThemeProvider.d.ts.map

@@ -9,4 +9,3 @@ export default function GlowingCardsSection({ label, title, cards, }: {
         icon?: string;
     }>;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

@@ -6,4 +6,3 @@ export interface CtaBannerProps {
     buttonUrl?: string;
 }
 export default function CtaBanner({ title, subtitle, buttonLabel, buttonUrl, }: CtaBannerProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

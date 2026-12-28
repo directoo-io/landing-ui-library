@@ -6,4 +6,3 @@ export default function ShimmerCtaSection({ eyebrow, title, subtitle, ctaText, c
     ctaText?: string;
     ctaUrl?: string;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

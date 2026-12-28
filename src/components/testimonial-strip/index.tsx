@@ -1,4 +1,5 @@
 import React from 'react';
+import { PLATFORM_LAYOUT_CSS, StyleOnce } from '../../shared/aceternityStyles';
 
 export interface TestimonialItem {
   author: string;
@@ -14,6 +15,7 @@ export interface TestimonialStripProps {
 export default function TestimonialStrip({ heading, reviews = [] }: TestimonialStripProps) {
   return (
     <div>
+      <StyleOnce id="landing-ui-platform-layout" css={PLATFORM_LAYOUT_CSS} />
       <h2
         style={{
           fontFamily: 'var(--font-heading, Georgia, serif)',

@@ -7,4 +7,3 @@ export default function SpotlightHero({ eyebrow, headline, subline, ctaText, cta
     ctaUrl?: string;
     heroImage?: string;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

@@ -1,5 +1,5 @@
 import React from 'react';
-import { type BookingNavProps } from '../bookingLinks';
+import { type BookingNavProps } from '../bookingLinks.js';
 export declare function LeTosoroHeader({ brandName, tagline, ctaLabel, ctaUrl, homeUrl, navLinks, basePath, enableTableBooking, enableCateringBooking, enableFranchiseBooking, }: {
     brandName?: string;
     tagline?: string;
@@ -54,4 +54,3 @@ export declare function LeTosoroFooter({ brandName, copyright, address, basePath
     copyright?: string;
     address?: string;
 } & BookingNavProps): React.JSX.Element;
-//# sourceMappingURL=leTosoro.d.ts.map

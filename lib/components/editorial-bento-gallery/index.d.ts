@@ -11,4 +11,3 @@ export interface EditorialBentoGalleryProps {
     photos?: GalleryPhoto[];
 }
 export default function EditorialBentoGallery({ eyebrow, heading, subtitle, photos, }: EditorialBentoGalleryProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

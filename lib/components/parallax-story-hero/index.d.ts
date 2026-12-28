@@ -11,4 +11,3 @@ export interface ParallaxStoryHeroProps {
     secondaryUrl?: string;
 }
 export default function ParallaxStoryHero({ eyebrow, headline, subline, backgroundImage, floatingImage, ctaLabel, ctaUrl, secondaryLabel, secondaryUrl, }: ParallaxStoryHeroProps): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

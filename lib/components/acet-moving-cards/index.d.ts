@@ -9,4 +9,3 @@ export default function InfiniteMovingCardsSection({ label, title, items, }: {
         role?: string;
     }>;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

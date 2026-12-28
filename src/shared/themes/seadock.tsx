@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
 import { appendBookingLinks, type BookingNavProps } from '../bookingLinks';
+import { PLATFORM_LAYOUT_CSS, StyleOnce } from '../aceternityStyles';
 
 const SD_CSS = `
 .sd-scope {
@@ -195,7 +198,12 @@ const SD_CSS = `
 `;
 
 function StyleTag() {
-  return <style>{SD_CSS}</style>;
+  return (
+    <>
+      <StyleOnce id="landing-ui-platform-layout" css={PLATFORM_LAYOUT_CSS} />
+      <StyleOnce id="landing-ui-seadock-styles" css={SD_CSS} />
+    </>
+  );
 }
 
 export function SeadockHeader({

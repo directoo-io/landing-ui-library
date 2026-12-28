@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
+import { PLATFORM_LAYOUT_CSS, StyleOnce } from '../../shared/aceternityStyles';
 
 export interface TiltCardItem {
   title: string;
@@ -154,6 +157,7 @@ export default function ThreeDTiltShowcase({
         {subtitle && <p style={{ margin: 0, color: 'var(--brand-muted, #b8afa3)', lineHeight: 1.6 }}>{subtitle}</p>}
       </div>
 
+      <StyleOnce id="landing-ui-platform-layout" css={PLATFORM_LAYOUT_CSS} />
       <div className="platform-grid">
         {items.map((item, idx) => (
           <TiltCard key={idx} item={item} />

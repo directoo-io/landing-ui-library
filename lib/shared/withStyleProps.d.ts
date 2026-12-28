@@ -1,6 +1,6 @@
 import React from 'react';
-import { THEME_PRESETS } from './themePresets';
-import type { ThemeRootStyles } from './ThemeProvider';
+import { THEME_PRESETS } from './themePresets.js';
+import type { ThemeRootStyles } from './ThemeProvider.js';
 export interface CardStyleOverrides {
     bg?: string;
     borderColor?: string;
@@ -53,4 +53,3 @@ export interface ComponentStyleProps {
  */
 export declare function withStyleProps<P extends object>(Wrapped: React.ComponentType<P>, displayName?: string): React.ComponentType<P & ComponentStyleProps>;
 export { THEME_PRESETS };
-//# sourceMappingURL=withStyleProps.d.ts.map

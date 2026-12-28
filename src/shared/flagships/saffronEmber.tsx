@@ -1,13 +1,22 @@
-import React, { useState } from 'react';
+'use client';
+
+import React, { useRef, useState } from 'react';
 import { appendBookingLinks } from '../bookingLinks';
+import { StyleOnce } from '../aceternityStyles';
+
+function clampStars(stars: unknown): number {
+  const num = Number(stars ?? 5);
+  if (!Number.isFinite(num)) return 5;
+  return Math.max(0, Math.min(5, Math.round(num)));
+}
 
 const SE_CSS = `
 .se-scope {
-  --se-obsidian: #0b0a09;
-  --se-charcoal: #141210;
-  --se-amber: #e5a93c;
-  --se-ivory: #f8f4ec;
-  --se-muted: rgba(248, 244, 236, 0.68);
+  --se-obsidian: var(--brand-bg, #0b0a09);
+  --se-charcoal: var(--brand-surface, #141210);
+  --se-amber: var(--brand-primary, #e5a93c);
+  --se-ivory: var(--brand-text, #f8f4ec);
+  --se-muted: var(--brand-muted, rgba(248, 244, 236, 0.68));
   font-family: var(--font-body, 'Inter', system-ui, sans-serif);
   color: var(--body-color, var(--se-ivory));
 }
@@ -301,7 +310,7 @@ const SE_CSS = `
 `;
 
 function StyleTag() {
-  return <style>{SE_CSS}</style>;
+  return <StyleOnce id="landing-ui-saffron-ember-styles" css={SE_CSS} />;
 }
 
 export function SaffronEmberHeader(props: any) {
@@ -366,7 +375,7 @@ export function SaffronEmberHeader(props: any) {
 }
 
 export function SaffronEmberHero(props: any) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const frameRef = useRef<HTMLDivElement>(null);
   const headline = String(props.headline || 'Fire, Smoke &\nSaffron Craft.');
   const lines = headline.split(/\r?\n|\\n/);
 
@@ -374,13 +383,17 @@ export function SaffronEmberHero(props: any) {
     <section
       className="se-scope se-hero"
       onMouseMove={(e) => {
+        if (!frameRef.current) return;
         const rect = e.currentTarget.getBoundingClientRect();
-        setTilt({
-          x: ((e.clientX - rect.left) / rect.width - 0.5) * 12,
-          y: ((e.clientY - rect.top) / rect.height - 0.5) * 12,
-        });
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
+        frameRef.current.style.transform = `perspective(1200px) rotateY(${(x * 0.55).toFixed(2)}deg) rotateX(${(-y * 0.55).toFixed(2)}deg)`;
       }}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      onMouseLeave={() => {
+        if (frameRef.current) {
+          frameRef.current.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
+        }
+      }}
     >
       <StyleTag />
       <div className="se-hero-grid">
@@ -426,9 +439,10 @@ export function SaffronEmberHero(props: any) {
           </div>
         </div>
         <div
+          ref={frameRef}
           className="se-frame"
           style={{
-            transform: `perspective(1200px) rotateY(${(tilt.x * 0.55).toFixed(2)}deg) rotateX(${(-tilt.y * 0.55).toFixed(2)}deg)`,
+            transform: 'perspective(1200px) rotateY(0deg) rotateX(0deg)',
             transition: 'transform 0.2s ease-out',
           }}
         >
@@ -491,7 +505,16 @@ export function SaffronEmberMenu(props: any) {
         { name: 'Charred Burrata Kulcha', category: 'Breads', price: '₹440', description: 'Blistered sourdough flatbread topped with truffle oil and chili.' },
         { name: 'Ember-Roasted Cauliflower', category: 'Plates', price: '₹390', description: 'Tahini saffron glaze, toasted pine nuts, and pomegranate.' },
       ];
-  const categories: string[] = ['All', ...Array.from(new Set<string>(items.map((i: any) => i.category).filter(Boolean)))];
+  const categories: string[] = [
+    'All',
+    ...Array.from(
+      new Set<string>(
+        items
+          .map((i: any) => i.category)
+          .filter((c: unknown): c is string => typeof c === 'string' && c.trim().length > 0),
+      ),
+    ),
+  ];
   const [cat, setCat] = useState('All');
   const filtered = cat === 'All' ? items : items.filter((i: any) => i.category === cat);
 
@@ -513,16 +536,17 @@ export function SaffronEmberMenu(props: any) {
                 <button
                   key={c}
                   type="button"
+                  aria-pressed={cat === c}
                   onClick={() => setCat(c)}
                   style={{
                     padding: '7px 14px',
-                    borderRadius: '999px',
+                    borderRadius: 'var(--radius-button, 999px)',
                     fontSize: '12px',
                     fontWeight: 600,
                     cursor: 'pointer',
                     border: '1px solid rgba(229, 169, 60, 0.35)',
-                    background: cat === c ? '#e5a93c' : 'transparent',
-                    color: cat === c ? '#14100b' : '#f8f4ec',
+                    background: cat === c ? 'var(--se-amber)' : 'transparent',
+                    color: cat === c ? '#14100b' : 'var(--se-ivory)',
                   }}
                 >
                   {c}
@@ -581,8 +605,8 @@ export function SaffronEmberTestimonials(props: any) {
         <div className="se-grid-3">
           {list.map((t: any, idx: number) => (
             <div key={idx} className="se-card">
-              <div style={{ fontSize: '14px', color: '#e5a93c', marginBottom: '12px' }}>
-                {'★'.repeat(t.stars || 5)}
+              <div style={{ fontSize: '14px', color: 'var(--se-amber)', marginBottom: '12px' }}>
+                {'★'.repeat(clampStars(t.stars))}
               </div>
               <p style={{ fontSize: '14.5px', lineHeight: 1.65, margin: '0 0 16px', color: 'var(--body-color, #f8f4ec)' }}>
                 “{t.text || t.quote}”
@@ -636,7 +660,7 @@ export function SaffronEmberFooter(props: any) {
         </div>
       </div>
       <div style={{ maxWidth: '1220px', margin: '20px auto 0', fontSize: '12px', color: 'rgba(248,244,236,0.48)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-        <span>{String(props.copyright || `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`).replace(/Â©/g, '©')}</span>
+        <span suppressHydrationWarning>{String(props.copyright || `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`).replace(/Â©/g, '©')}</span>
         <span>Powered by Directoo</span>
       </div>
     </footer>

@@ -6,4 +6,3 @@ export default function AuroraHero({ eyebrow, headline, subline, ctaText, ctaUrl
     ctaText?: string;
     ctaUrl?: string;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

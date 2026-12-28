@@ -9,4 +9,3 @@ export interface BookingNavProps {
     enableFranchiseBooking?: boolean;
 }
 export declare function appendBookingLinks(baseLinks: NavLinkItem[], props: BookingNavProps): NavLinkItem[];
-//# sourceMappingURL=bookingLinks.d.ts.map

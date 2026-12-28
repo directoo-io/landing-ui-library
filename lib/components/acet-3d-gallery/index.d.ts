@@ -9,4 +9,3 @@ export default function ParallaxGallerySection({ label, title, items, }: {
         src?: string;
     }>;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map

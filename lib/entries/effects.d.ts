@@ -83,5 +83,4 @@ export declare const MagicShimmerCta: import("react").ComponentType<{
     ctaText?: string;
     ctaUrl?: string;
 } & import("..").ComponentStyleProps>;
-export { ACETERNITY_CSS, AceternityStyleOnce } from '../shared/aceternityStyles';
-//# sourceMappingURL=effects.d.ts.map
+export { ACETERNITY_CSS, AceternityStyleOnce } from '../shared/aceternityStyles.js';

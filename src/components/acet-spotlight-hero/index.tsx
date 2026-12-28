@@ -22,8 +22,7 @@ export default function SpotlightHero({
       <div className="acet-grid-bg" aria-hidden="true" />
       <div className="acet-spotlight" aria-hidden="true" />
       <div
-        className="acet-container"
-        style={{ display: 'grid', gridTemplateColumns: heroImage ? '1.1fr 0.9fr' : '1fr', gap: 40, alignItems: 'center' }}
+        className={heroImage ? 'acet-container acet-spotlight-grid' : 'acet-container'}
       >
         <div>
           <span className="acet-eyebrow">✦ {eyebrow}</span>

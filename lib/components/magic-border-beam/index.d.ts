@@ -6,4 +6,3 @@ export default function BorderBeamSection({ label, title, subtitle, ctaText, cta
     ctaText?: string;
     ctaUrl?: string;
 }): React.JSX.Element;
-//# sourceMappingURL=index.d.ts.map
